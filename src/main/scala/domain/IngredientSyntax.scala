@@ -1,4 +1,6 @@
 package es.eriktorr
 package domain
 
-extension (s: String) def toItem: Ingredient.Item = Ingredient.Item(s)
+extension (stringContext: StringContext)
+  def item(args: Any*): Ingredient.Item =
+    Ingredient.Item(stringContext.s(args*))
